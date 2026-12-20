@@ -2,69 +2,162 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ===== ADIRE GENERAL — REAL ADIRE DESIGN ===== */
 :root {
-  --ink: #0a0a0a;
-  --indigo: #1b2a6b;
-  --gold: #d4a017;
-  --cream: #fff9f0;
-}
-
-html {
-  scroll-behavior: smooth;
+  --indigo-deep: #0A1433;
+  --indigo: #1B2A6B;
+  --indigo-light: #2E4AC2;
+  --gold: #D4A017;
+  --gold-light: #F2C94C;
+  --cream: #FFF8E7;
+  --teru: #FFFDF5;
+  --clay: #8B4513;
 }
 
 body {
-  background: var(--cream);
-  color: var(--ink);
-  font-family: Inter, Arial, sans-serif;
-  overflow-x: hidden;
+  background-color: var(--teru);
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(27,42,107,0.08) 2px, transparent 2px),
+    radial-gradient(circle at 80% 80%, rgba(212,160,23,0.08) 2px, transparent 2px);
+  background-size: 28px 28px;
+  color: #111;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
 }
 
-/* ADIRE RAINBOW LINE - like the line on your logo */
-.adire-rainbow {
-  height: 6px;
-  width: 100%;
-  background: linear-gradient(
-    90deg,
-    #1b2a6b 0%,
-    #e11d48 20%,
-    #f59e0b 40%,
-    #10b981 60%,
-    #3b82f6 80%,
-    #1b2a6b 100%
-  );
+/* --- ADIRE ELEKO PATTERN BACKGROUND --- */
+.adire-bg {
+  background-color: var(--indigo-deep);
+  background-image:
+    radial-gradient(circle, #FFFDF5 2.5px, transparent 2.5px),
+    radial-gradient(circle, #D4A017 1.5px, transparent 1.5px),
+    radial-gradient(circle, #FFFDF5 1px, transparent 1px);
+  background-size: 36px 36px, 36px 36px, 18px 18px;
+  background-position: 0 0, 18px 18px, 9px 9px;
+}
+
+.adire-bg-light {
+  background-color: #FFF8E7;
+  background-image:
+    radial-gradient(circle, rgba(27,42,107,0.18) 2px, transparent 2px),
+    radial-gradient(circle, rgba(212,160,23,0.25) 1.2px, transparent 1.2px);
+  background-size: 26px 26px, 26px 26px;
+  background-position: 0 0, 13px 13px;
 }
 
 .adire-dot-pattern {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1.5px, transparent 1.5px);
+  background-image: radial-gradient(#FFFDF5 1.8px, transparent 1.8px);
   background-size: 18px 18px;
+  opacity: 0.25;
 }
 
-.adire-dot-dark {
-  background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1.5px, transparent 1.5px);
-  background-size: 18px 18px;
+.adire-rainbow {
+  height: 8px;
+  background: linear-gradient(90deg, #1B2A6B 0%, #D4A017 25%, #8B4513 50%, #1B2A6B 75%, #D4A017 100%);
 }
 
+/* --- TRADITIONAL BUTTONS --- */
+
+/* GOLD BUTTON = ASO-OKE / ROYAL CLOTH */
 .gold-btn {
-  background: var(--gold);
-  color: #0a0a0a;
-  font-weight: 700;
-  transition: all 0.2s ease;
+  background: linear-gradient(135deg, #D4A017 0%, #F2C94C 45%, #B8860B 100%);
+  color: #1A1200;
+  font-weight: 900;
+  box-shadow: 0 4px 0 #7A5A00, 0 6px 14px rgba(0,0,0,0.25);
+  border: 2px solid #FFF8E7;
+  border-radius: 999px;
+  transition: all 0.15s;
 }
-.gold-btn:hover {
-  background: #b8890f;
-  transform: translateY(-1px);
+.gold-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #7A5A00;
 }
 
+/* INK BUTTON = INDIGO DYE PIT */
 .ink-btn {
-  background: var(--ink);
-  color: white;
-  font-weight: 700;
+  background: linear-gradient(135deg, #0A1433 0%, #1B2A6B 60%, #2E4AC2 100%);
+  color: #FFF8E7;
+  font-weight: 900;
+  box-shadow: 0 4px 0 #050A1F, 0 6px 14px rgba(0,0,0,0.3);
+  border: 2px solid #D4A017;
+  border-radius: 999px;
+  transition: all 0.15s;
 }
-.ink-btn:hover {
-  background: #1b2a6b;
+.ink-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #050A1F;
 }
 
-.card-shadow {
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+/* CLAY BUTTON = CALABASH / EARTH */
+.clay-btn {
+  background: linear-gradient(135deg, #8B4513 0%, #A0522D 60%, #6B2F0F 100%);
+  color: #FFF8E7;
+  font-weight: 900;
+  box-shadow: 0 4px 0 #3E1A05;
+  border: 2px solid #F2C94C;
+  border-radius: 999px;
 }
+
+/* WHITE BUTTON = TERU CLOTH */
+.teru-btn {
+  background: #FFFDF5;
+  color: #0A1433;
+  font-weight: 900;
+  border: 2px dashed #1B2A6B;
+  border-radius: 999px;
+  box-shadow: 0 4px 0 #1B2A6B;
+}
+
+/* --- CARDS LIKE WRAPPED CLOTH --- */
+.card-shadow {
+  box-shadow: 0 10px 30px rgba(10,20,51,0.12);
+  border: 1px solid rgba(27,42,107,0.12);
+}
+
+.adire-card {
+  background: #FFFDF5;
+  border: 3px double #1B2A6B;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+}
+.adire-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, #1B2A6B 0 12px, #D4A017 12px 24px, #FFFDF5 24px 36px);
+}
+
+/* --- SECTION TITLE LIKE IYALODE CROWN --- */
+.section-title {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #0A1433;
+  color: #F2C94C;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #D4A017;
+}
+.section-label::before { content: "◆"; color: #D4A017; }
+.section-label::after { content: "◆"; color: #D4A017; }
+
+/* --- PRICE TAG LIKE MARKET TAG --- */
+.price-tag {
+  background: #FFF3C4;
+  border: 2px solid #1B2A6B;
+  border-radius: 12px;
+  padding: 4px 10px;
+  font-weight: 900;
+  transform: rotate(-1deg);
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
