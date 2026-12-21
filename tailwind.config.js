@@ -1,26 +1,16 @@
-/** @type {import('tailwindcss').Config} */
-module.exports = {
-  content: [
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./data/**/*.{js,ts,jsx,tsx}",
-  ],
+import type { Config } from "tailwindcss";
+const config: Config = {
+  content: ["./app/**/*.{js,ts,jsx,tsx,mdx}", "./components/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
       colors: {
-        ink: "#0A0A0A",
-        indigo: {
-          adire: "#1B2A6B",
-        },
-        gold: {
-          adire: "#D4A017",
-        },
-        cream: "#FFF9F0",
-      },
-      fontFamily: {
-        sans: ["Inter", "Arial", "sans-serif"],
+        indigoTAG: "#0F1B4D",
+        goldTAG: "#C9A227",
+        creamTAG: "#FFF8ED",
+        orangeTAG: "#E85D2A",
       },
     },
   },
   plugins: [],
 };
+export default config;
