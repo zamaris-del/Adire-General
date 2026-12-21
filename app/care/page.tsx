@@ -1,96 +1,100 @@
-import Link from "next/link";
-import { CARE_RULES, ADIRE_TYPES, SHOP } from "@/data/adire";
+import Link from 'next/link'
 
-export default function CarePage() {
+export default function Care() {
+  const cares = [
+    {
+      title: '1. Wash With Cold Water Only',
+      how: 'Use cold water + small mild soap (like mild bar soap or gentle detergent). Wash by hand, gently squeeze. No soak for long — max 10-15 mins.',
+      why: 'Indigo dye sits on top of cotton. Hot water opens the cotton and pulls dye comot fast.',
+      ifNot: '❌ Colour go fade fast. Your deep blue go turn pale grey-blue after 2-3 washes. Pattern go look washed out, old.',
+    },
+    {
+      title: '2. Always Wash Inside Out',
+      how: 'Turn the Adire inside out before you put am for water. Wash the inside, no rub the patterned side hard.',
+      why: 'The pattern dey for outside. Rubbing am direct dey remove dye and paste lines.',
+      ifNot: '❌ Pattern go peel / blur. Eleko lines go break. After few washes, you no go fit see the design again.',
+    },
+    {
+      title: '3. No Bleach, No Strong Soap, No Machine',
+      how: 'Never use bleach, hypo, Omo strong, or harsh detergent. Never put for washing machine. Hand wash only.',
+      why: 'Bleach na chemical wey kills indigo. Machine dey twist and rub cloth too hard for handmade dye.',
+      ifNot: '❌ Bleach go eat the colour — you go see white patches, yellow stains. Machine go tear the cloth and spoil tie-dye circles. Adire fit spoil for ONE wash.',
+    },
+    {
+      title: '4. Do Not Soak Overnight',
+      how: 'Wash and remove sharp-sharp. No leave Adire inside water overnight, even if e dirty.',
+      why: 'Indigo go continue to bleed for water. The longer e stay, the more dye e lose.',
+      ifNot: '❌ Water go turn blue-black, cloth go lose 30-40% of colour for one night. Dark blue go become light blue.',
+    },
+    {
+      title: '5. Dry For Shade, Not Direct Hot Sun',
+      how: 'Hang for shade where air dey blow. If you must use sun, no pass 30-45 mins. Turn inside out to dry.',
+      why: 'Sun na natural bleacher. Hot Abeokuta sun fit fade indigo quick.',
+      ifNot: '❌ Colour go fade uneven — one side dark, one side light. After 3-4 sun-dries, your Adire go look like old faded wrapper.',
+    },
+    {
+      title: '6. Iron Inside Out, Low Heat',
+      how: 'Iron for inside out. Use low / medium heat. No put iron direct for pattern. If you use steam, use small.',
+      why: 'Direct hot iron fit burn cotton and melt wax for Batik Adire.',
+      ifNot: '❌ Shine marks go show for pattern. For Batik, wax go melt and pattern go smear. Cloth fit burn small-small.',
+    },
+    {
+      title: '7. First Wash — Wash Alone',
+      how: 'First 2 washes, wash your Adire ALONE. No mix with white cloth or other clothes. Add small salt + small vinegar for first wash if you want — e help lock colour.',
+      why: 'New Adire go bleed small dye for first washes. Na normal.',
+      ifNot: '❌ E go stain your white shirt, white singlet, bedsheet — blue stains wey no go comot. You go spoil other clothes too.',
+    },
+    {
+      title: '8. Store Well — No Plastic Bag, No Damp Place',
+      how: 'Fold and keep for dry, airy place. Use cotton bag or wardrobe. Put camphor / cedar to stop insects. No keep for damp wall or plastic nylon wey no get air.',
+      why: 'Damp + no air = mould. Mould go chop cotton.',
+      ifNot: '❌ Mould / musty smell go enter. Brown / black spots go show. Cloth fit tear when you wear am because mould don weaken am.',
+    },
+    {
+      title: '9. No Dry Cleaning With Strong Chemical',
+      how: 'Tell dry cleaner: “No strong chemical, hand wash cold only.” If dem no sabi Adire, no give them.',
+      why: 'Many dry cleaners use strong solvent wey kill indigo.',
+      ifNot: '❌ Dry cleaner fit return your ₦35,000 Adire as faded, patchy cloth. No refund.',
+    },
+  ]
+
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8">
-      <div className="text-[#D4A017] font-black text-xs tracking-widest">HOW TO CARE</div>
-      <h1 className="text-3xl md:text-4xl font-black mt-1">How To Keep Your Adire Beautiful</h1>
-      <p className="text-black/60 mt-2 max-w-2xl">
-        Adire is hand-made. It is not machine print. If you wash it like Ankara, it will fade.
-        If you wash it like this, it will last 5 to 10 years and become more beautiful.
-      </p>
+    <div className="pt-4 pb-4">
+      <h1 className="text-3xl font-black">How To Care For Adire</h1>
+      <p className="text-gray-600 text-sm">Follow these 9 rules, your Adire go last 10+ years. Break them, e fit spoil for 2 washes.</p>
 
-      {/* GOLDEN RULES */}
-      <div className="grid md:grid-cols-2 gap-4 mt-6">
-        {CARE_RULES.map((rule, i) => (
-          <div key={i} className="bg-[#0A0A0A] text-white rounded-3xl p-5 flex gap-3">
-            <div className="w-10 h-10 shrink-0 rounded-full bg-[#D4A017] text-black font-black flex items-center justify-center">{i + 1}</div>
-            <p className="font-semibold leading-relaxed">{rule}</p>
+      <div className="bg-[#0F1B4D] text-white rounded-2xl p-4 mt-4">
+        <h3 className="font-bold">Quick Rule:</h3>
+        <p className="text-white/90 text-sm mt-1">Cold water + Hand wash + Shade dry + Inside out = Adire go shine for years.</p>
+        <p className="text-white/90 text-sm mt-1">Hot water + Bleach + Machine + Hot sun = Adire go die quick.</p>
+      </div>
+
+      <div className="space-y-4 mt-4">
+        {cares.map((c) => (
+          <div key={c.title} className="bg-white rounded-2xl p-4 shadow">
+            <h3 className="font-black text-lg">{c.title}</h3>
+            <p className="text-sm mt-2"><span className="bg-[#FFF8ED] px-2 py-0.5 rounded-full font-bold text-[#0F1B4D]">How To Do Am:</span></p>
+            <p className="text-sm text-gray-700 mt-1 leading-relaxed">{c.how}</p>
+            <p className="text-sm mt-2"><span className="bg-[#E8F5E9] px-2 py-0.5 rounded-full font-bold">Why:</span></p>
+            <p className="text-sm text-gray-700 mt-1 leading-relaxed">{c.why}</p>
+            <p className="text-sm mt-2"><span className="bg-[#FCE4EC] px-2 py-0.5 rounded-full font-bold">⚠️ If You No Follow Am:</span></p>
+            <p className="text-sm text-gray-700 mt-1 leading-relaxed">{c.ifNot}</p>
           </div>
         ))}
       </div>
 
-      {/* STEP BY STEP */}
-      <div className="bg-white rounded-[28px] p-5 md:p-7 card-shadow border border-black/5 mt-6">
-        <h2 className="font-black text-xl">Wash Like This — Step By Step</h2>
-        <div className="grid md:grid-cols-2 gap-4 mt-4 text-sm leading-relaxed">
-          <div>
-            <div className="font-bold">1. Before First Wash</div>
-            <p className="text-black/60 mt-1">Do not wear a new Eleko in the rain. The indigo is still fresh. Wash it first, alone, in cold water.</p>
-          </div>
-          <div>
-            <div className="font-bold">2. Wash</div>
-            <p className="text-black/60 mt-1">Fill a bucket with cold water + small mild detergent. Turn inside out. Wash gently with your hands for 2 minutes. No scrubbing. No soaking more than 2 minutes.</p>
-          </div>
-          <div>
-            <div className="font-bold">3. Rinse To Set Colour</div>
-            <p className="text-black/60 mt-1">Final rinse: 1 tablespoon white vinegar in 1 gallon of water. This helps set the indigo. Rinse once, then clean water.</p>
-          </div>
-          <div>
-            <div className="font-bold">4. Dry</div>
-            <p className="text-black/60 mt-1">Do not wring. Press water out with a towel. Dry in shade, not direct sun. Sun fades indigo fast. Do not use dryer.</p>
-          </div>
-          <div>
-            <div className="font-bold">5. Iron</div>
-            <p className="text-black/60 mt-1">Iron on reverse side, low heat. For Batik, use a pressing cloth. No direct iron on pattern.</p>
-          </div>
-          <div>
-            <div className="font-bold">6. What Is Normal?</div>
-            <p className="text-black/60 mt-1">Blue water in first 4 to 5 washes is NORMAL. That is excess indigo leaving. It does not mean your Adire is fake. After 5 washes, the water will be clear.</p>
-          </div>
-        </div>
+      <div className="bg-[#C9A227] rounded-2xl p-4 mt-4">
+        <h3 className="font-black">Real Talk:</h3>
+        <p className="text-sm leading-relaxed mt-1">Adire na handmade. E no be machine print. E need small love. If you treat am like ordinary Ankara, e go fade. If you treat am like the art wey e be, e go last, and e go even look better as e old small — deeper, softer, richer.</p>
       </div>
 
-      {/* BY TYPE */}
-      <h2 className="font-black text-2xl mt-8">Care By Type</h2>
-      <div className="grid md:grid-cols-2 gap-4 mt-4">
-        {ADIRE_TYPES.map((t) => (
-          <div key={t.id} className="bg-white rounded-3xl p-5 card-shadow border border-black/5">
-            <div className="flex justify-between items-start">
-              <div>
-                <h3 className="font-black">{t.yoruba}</h3>
-                <p className="text-xs text-[#1B2A6B] font-bold">{t.meaning}</p>
-              </div>
-              <span className="text-xs bg-[#FFF3C4] px-2 py-1 rounded-full font-bold">{t.durabilityText}</span>
-            </div>
-            <ul className="mt-3 grid gap-1.5">
-              {t.care.slice(0, 3).map((c, idx) => (
-                <li key={idx} className="flex gap-2 text-sm text-black/70"><span className="text-green-700 font-black">✓</span>{c}</li>
-              ))}
-            </ul>
-            <Link href={`/types#${t.id}`} className="text-sm font-bold text-[#1B2A6B] mt-3 inline-block">See Full Care →</Link>
-          </div>
-        ))}
+      <div className="bg-white rounded-2xl p-4 shadow mt-4 text-center">
+        <h3 className="font-bold">Your Adire don fade? Need help?</h3>
+        <p className="text-sm text-gray-600">Message us, we go tell you how to revive am.</p>
+        <a href="https://wa.me/2340000000000?text=Hello TAG, my Adire faded, help me" target="_blank" className="inline-block mt-3 bg-[#1A7A4A] text-white px-5 py-2 rounded-full text-sm font-bold">Ask on WhatsApp</a>
       </div>
 
-      {/* WARNING */}
-      <div className="bg-red-50 border border-red-200 rounded-[28px] p-5 mt-6">
-        <h2 className="font-black text-lg text-red-800">⛔ Never Do This</h2>
-        <ul className="grid md:grid-cols-2 gap-2 mt-2 text-sm text-red-900/80">
-          <li>✕ Never machine wash</li>
-          <li>✕ Never use bleach or bar soap</li>
-          <li>✕ Never use hot water</li>
-          <li>✕ Never soak overnight</li>
-          <li>✕ Never dry in direct sun</li>
-          <li>✕ Never wring hard</li>
-        </ul>
-      </div>
-
-      <div className="text-center mt-8">
-        <p className="text-black/60 text-sm">Still confused? Send us a photo of your Adire on WhatsApp. We will tell you how to wash it.</p>
-        <a href={`https://wa.me/${SHOP.phone}?text=${encodeURIComponent("E n le! I need help to wash my Adire. Please help me.")}`} target="_blank" className="gold-btn inline-block px-6 py-3 rounded-full text-sm mt-3">Ask On WhatsApp →</a>
-      </div>
+      <Link href="/shop" className="block text-center bg-[#0F1B4D] text-white py-3 rounded-full font-bold mt-4">Shop Original Adire →</Link>
     </div>
-  );
+  )
 }
