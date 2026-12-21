@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import { supabase } from '../../lib/supabase'
+import { supabase } from '../lib/supabase'
 
 export default function Custom() {
   const [form, setForm] = useState({ name: '', phone: '', type: 'Eleko', colours: '', design: '', quantity: 1, date_needed: '', notes: '' })
