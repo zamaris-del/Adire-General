@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import { supabase, TOUR_PRICE } from '../../lib/supabase'
+import { supabase, TOUR_PRICE } from '../lib/supabase'
 
 export default function Visit() {
   const [form, setForm] = useState({ name: '', phone: '', tour_date: '', people: 1 })
