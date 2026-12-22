@@ -2,39 +2,45 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
-const links = [
+const items = [
   { href: '/', label: 'Home', icon: '🏠' },
-  { href: '/shop', label: 'Shop', icon: '🧵' },
-  { href: '/history', label: 'History', icon: '📜' },
-  { href: '/custom', label: 'Custom', icon: '🎨' },
-  { href: '/visit', label: 'Visit', icon: '📍' },
-  { href: '/contact', label: 'Contact', icon: '📞' },
+  { href: '/shop', label: 'Shop', icon: '🛍️' },
+  { href: '/custom', label: 'Custom', icon: '✨' },
+  { href: '/learn', label: 'Learn', icon: '📖' },
+  { href: '/more', label: 'More', icon: '☰' },
 ]
 
 export default function BottomNav() {
-  const pathname = usePathname()
+  const path = usePathname()
+
+  const isActive = (href: string) => {
+    if (href === '/') return path === '/'
+    return path === href || path.startsWith(href + '/')
+  }
+
+  // Also highlight Learn when user is inside History, Types, or Care
+  const isLearnActive = path === '/learn' || path === '/history' || path === '/types' || path === '/care'
+  // Also highlight More when user is inside Visit, Wholesale, or Contact
+  const isMoreActive = path === '/more' || path === '/visit' || path === '/wholesale' || path === '/contact'
 
   return (
-    <nav className="fixed left-1/2 -translate-x-1/2 bottom-4 z-[100] w-[calc(100%-24px)] max-w-[480px]">
-      <div className="bg-[#0F1B4D] rounded-full p-1.5 flex justify-between items-center shadow-[0_10px_30px_rgba(0,0,0,0.35)] border border-white/10">
-        {links.map((l) => {
-          const isActive = pathname === l.href
+    <div className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+      <div className="flex justify-around max-w-lg mx-auto py-2 px-2">
+        {items.map((item) => {
+          let active = isActive(item.href)
+          if (item.href === '/learn') active = isLearnActive
+          if (item.href === '/more') active = isMoreActive
           return (
-            <Link
-              key={l.href}
-              href={l.href}
-              className={`flex-1 flex flex-col items-center justify-center gap-0.5 py-2 rounded-full text-[10px] font-medium transition-all ${
-                isActive
-                  ? 'bg-white text-[#0F1B4D] font-bold shadow'
-                  : 'text-[#B9C0E0] hover:text-white'
-              }`}
-            >
-              <span className="text-[19px] leading-none">{l.icon}</span>
-              {l.label}
+            <Link key={item.href} href={item.href} className="flex flex-col items-center min-w-[60px] py-1">
+              <span className={`w-11 h-7 flex items-center justify-center rounded-full text-[16px] transition ${active ? 'bg-[#0F1B4D] text-white' : 'text-gray-500'}`}>
+                {item.icon}
+              </span>
+              <span className={`text-[11px] font-bold mt-0.5 ${active ? 'text-[#0F1B4D]' : 'text-gray-500'}`}>{item.label}</span>
             </Link>
           )
         })}
       </div>
-    </nav>
+      <div className="h-[env(safe-area-inset-bottom)]" />
+    </div>
   )
 }
