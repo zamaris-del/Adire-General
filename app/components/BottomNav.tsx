@@ -4,10 +4,11 @@ import { usePathname } from 'next/navigation'
 
 const links = [
   { href: '/', label: 'Home', icon: '🏠' },
-  { href: '/shop', label: 'Shop', icon: '🛍️' },
-  { href: '/custom', label: 'Custom', icon: '✨' },
+  { href: '/shop', label: 'Shop', icon: '🧵' },
+  { href: '/history', label: 'History', icon: '📜' },
+  { href: '/custom', label: 'Custom', icon: '🎨' },
   { href: '/visit', label: 'Visit', icon: '📍' },
-  { href: '/contact', label: 'Contact', icon: '💬' },
+  { href: '/contact', label: 'Contact', icon: '📞' },
 ]
 
 export default function BottomNav() {
@@ -22,7 +23,7 @@ export default function BottomNav() {
             <Link
               key={l.href}
               href={l.href}
-              className={`flex-1 flex flex-col items-center justify-center gap-0.5 py-2 rounded-full text-[11px] font-medium transition-all ${
+              className={`flex-1 flex flex-col items-center justify-center gap-0.5 py-2 rounded-full text-[10px] font-medium transition-all ${
                 isActive
                   ? 'bg-white text-[#0F1B4D] font-bold shadow'
                   : 'text-[#B9C0E0] hover:text-white'
